@@ -168,6 +168,16 @@ function DefaultPage() {
   }
 
 
+  async function getMyRequests() {
+    const data = await fetchHelper.requests.getRequests({typeOfRequests: "myRequests"});
+    setLoadedData(data);
+  }
+  async function getAssignedRequests() {
+    const data = await fetchHelper.requests.getRequests({typeOfRequests: "assignedToMe"});
+    setLoadedData(data);
+  }
+
+
 
 
 
@@ -242,6 +252,11 @@ function DefaultPage() {
             <button type="submit">Change profile picture</button>
           </form>
 
+        </div>
+        <p>--------------------------</p>
+        <div>
+          <button onClick={getMyRequests}>get my requests</button>
+          <button onClick={getAssignedRequests}>get assigned requests</button>
         </div>
         {(user.role === "admin") && (
           <form onSubmit={(e) => {

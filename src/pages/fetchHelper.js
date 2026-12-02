@@ -43,6 +43,11 @@ const fetchHelper = {
         getUsers: async(dtoIn) => {
             return await sendRequest(url, 'userSettings/getUsers', dtoIn);
         }
+    },
+    requests: {
+        getRequests: async(dToIn) => {
+            return await sendRequest(url, 'repairRequests/getRequests', dToIn);
+        }
     }
 }
 
