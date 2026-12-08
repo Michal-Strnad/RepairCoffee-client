@@ -176,6 +176,14 @@ function DefaultPage() {
     const data = await fetchHelper.requests.getRequests({typeOfRequests: "assignedToMe"});
     setLoadedData(data);
   }
+  async function deleteRequest(request) { //pouze ID, pouzitelne pouze pro tvurce, status public (neprijmute) a admin bez omezeni
+    const data = await fetchHelper.requests.deleteRequest(request);
+    setLoadedData(data);
+  }
+  async function updateRequest(request) { //request ID + status
+    const data = await fetchHelper.requests.updateRequest(request);
+    setLoadedData(data);
+  }
 
 
 
@@ -254,6 +262,34 @@ function DefaultPage() {
 
         </div>
         <p>--------------------------</p>
+
+        <form onSubmit={(e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const request = {
+              idRequest: formData.get('idRequest'),
+            };
+            deleteRequest(request);
+            }}>
+            <input type="number" name="idRequest" placeholder="ID" required />
+            <button type="submit">Smazat pozadavek</button>
+          </form>
+
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const request = {
+              idRequest: formData.get('idRequest'),
+              requestStatus: formData.get('requestStatus')
+            };
+            updateRequest(request);
+            }}>
+            <input type="number" name="idRequest" placeholder="ID" required />
+            <input type="text" name="requestStatus" placeholder="status public/planned/closed" required />
+            <button type="submit">Prevzit/Upravit pozadavek</button>
+          </form>
+
+
         <div>
           <button onClick={getMyRequests}>get my requests</button>
           <button onClick={getAssignedRequests}>get assigned requests</button>

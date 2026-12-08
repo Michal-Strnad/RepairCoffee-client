@@ -45,8 +45,17 @@ const fetchHelper = {
         }
     },
     requests: {
+        createRequest: async(dToIn) => {
+            return await sendRequest(url, 'repairRequests/createRequest', dToIn);
+        },
         getRequests: async(dToIn) => {
             return await sendRequest(url, 'repairRequests/getRequests', dToIn);
+        },
+        updateRequest: async(dToIn) => {
+            return await sendRequest(url, 'repairRequests/updateRequest', dToIn);
+        },
+        deleteRequest: async(dToIn) => {
+            return await sendRequest(url, 'repairRequests/deleteRequest', dToIn);
         }
     }
 }

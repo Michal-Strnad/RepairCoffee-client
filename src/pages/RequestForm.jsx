@@ -3,7 +3,6 @@ import React, { useEffect } from 'react';
 const savedToken = localStorage.getItem('token');
 
 const formData = {
-  idVolunteer: 11,
   name: 'oprava radia',
   category: 'elektronika',
   description: 'nefunguje napajeni',
