@@ -176,12 +176,23 @@ function DefaultPage() {
     const data = await fetchHelper.requests.getRequests({typeOfRequests: "assignedToMe"});
     setLoadedData(data);
   }
+  async function getPublicRequests() {
+    const data = await fetchHelper.requests.getRequests({typeOfRequests: "public"});
+    setLoadedData(data);
+  }
   async function deleteRequest(request) { //pouze ID, pouzitelne pouze pro tvurce, status public (neprijmute) a admin bez omezeni
     const data = await fetchHelper.requests.deleteRequest(request);
     setLoadedData(data);
   }
   async function updateRequest(request) { //request ID + status
     const data = await fetchHelper.requests.updateRequest(request);
+    setLoadedData(data);
+  }
+
+  async function uploadPicture(uploadData) {
+    const formData = new FormData();
+    formData.append('picture', uploadData.picture);
+    const data = await fetchHelper.uploadPicture(formData)
     setLoadedData(data);
   }
 
@@ -289,10 +300,23 @@ function DefaultPage() {
             <button type="submit">Prevzit/Upravit pozadavek</button>
           </form>
 
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const uploadData = {
+              picture: formData.get('picture')
+            };
+            uploadPicture(uploadData);
+            }}>
+            <input type="file" name="picture" required />
+            <button type="submit">Upload picture</button>
+          </form>
+
 
         <div>
           <button onClick={getMyRequests}>get my requests</button>
           <button onClick={getAssignedRequests}>get assigned requests</button>
+          <button onClick={getPublicRequests}>get public requests</button>
         </div>
         {(user.role === "admin") && (
           <form onSubmit={(e) => {

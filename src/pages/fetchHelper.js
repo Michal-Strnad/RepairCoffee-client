@@ -57,6 +57,9 @@ const fetchHelper = {
         deleteRequest: async(dToIn) => {
             return await sendRequest(url, 'repairRequests/deleteRequest', dToIn);
         }
+    },
+    uploadPicture: async(dToIn) => {
+        return await sendRequest(url, 'upload', dToIn)
     }
 }
 
